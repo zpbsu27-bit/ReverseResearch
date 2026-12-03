@@ -1,0 +1,1154 @@
+[
+  {
+    "task": "go",
+    "arm": "core-cli",
+    "repetition": 1,
+    "order": "rep-1-go-order-1",
+    "wall_ms": 1875,
+    "subprocess_ms": 1872,
+    "tool_calls": 1,
+    "output_bytes": 15140,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-go-records=1872",
+    "preview_log": "go-core-cli-r1.preview.txt",
+    "steps": [
+      {
+        "step": "rr-go-records",
+        "elapsed_ms": 1872,
+        "exit_code": 0,
+        "output_bytes": 15140,
+        "output_sha256": "35C47D17B40E006E081324297ADE8EBEFD9652DAAE932303A62906B85A8CF38C",
+        "log_path": "go-core-cli-r1-rr-go-records.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "mixed",
+    "repetition": 1,
+    "order": "rep-1-go-order-2",
+    "wall_ms": 866,
+    "subprocess_ms": 859,
+    "tool_calls": 2,
+    "output_bytes": 15530,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "go-version-m=81;rr-go-records=778",
+    "preview_log": "go-mixed-r1.preview.txt",
+    "steps": [
+      {
+        "step": "go-version-m",
+        "elapsed_ms": 81,
+        "exit_code": 0,
+        "output_bytes": 390,
+        "output_sha256": "0D49ADF5ADBD7FDE66143FC56D68E1FBF788758AE892A1D5414F7F9DBB48CFE9",
+        "log_path": "go-mixed-r1-go-version-m.log"
+      },
+      {
+        "step": "rr-go-records",
+        "elapsed_ms": 778,
+        "exit_code": 0,
+        "output_bytes": 15140,
+        "output_sha256": "35C47D17B40E006E081324297ADE8EBEFD9652DAAE932303A62906B85A8CF38C",
+        "log_path": "go-mixed-r1-rr-go-records.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "fast",
+    "repetition": 1,
+    "order": "rep-1-go-order-3",
+    "wall_ms": 66,
+    "subprocess_ms": 64,
+    "tool_calls": 1,
+    "output_bytes": 390,
+    "retained_bytes": 390,
+    "preview_truncated": false,
+    "step_ms": "go-version-m=64",
+    "preview_log": "go-fast-r1.preview.txt",
+    "steps": [
+      {
+        "step": "go-version-m",
+        "elapsed_ms": 64,
+        "exit_code": 0,
+        "output_bytes": 390,
+        "output_sha256": "0D49ADF5ADBD7FDE66143FC56D68E1FBF788758AE892A1D5414F7F9DBB48CFE9",
+        "log_path": "go-fast-r1-go-version-m.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "fast",
+    "repetition": 1,
+    "order": "rep-1-asar-order-1",
+    "wall_ms": 128,
+    "subprocess_ms": 123,
+    "tool_calls": 2,
+    "output_bytes": 395,
+    "retained_bytes": 395,
+    "preview_truncated": false,
+    "step_ms": "node-asar-extract=89;ripgrep-bundle-facts=34",
+    "preview_log": "asar-fast-r1.preview.txt",
+    "steps": [
+      {
+        "step": "node-asar-extract",
+        "elapsed_ms": 89,
+        "exit_code": 0,
+        "output_bytes": 109,
+        "output_sha256": "5B5802F2DE7C6D597F97D2BA220B37E1E29DE65B343B01415499AC5226F2DD10",
+        "log_path": "asar-fast-r1-node-asar-extract.log"
+      },
+      {
+        "step": "ripgrep-bundle-facts",
+        "elapsed_ms": 34,
+        "exit_code": 0,
+        "output_bytes": 286,
+        "output_sha256": "3826A38ED602794DD1786CC01846B8F3E83ACAD896CD7FC79DC6FA5F1EFEB7B0",
+        "log_path": "asar-fast-r1-ripgrep-bundle-facts.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "core-cli",
+    "repetition": 1,
+    "order": "rep-1-asar-order-2",
+    "wall_ms": 1738,
+    "subprocess_ms": 1733,
+    "tool_calls": 2,
+    "output_bytes": 25565,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-asar-analyze=999;rr-asar-javascript=734",
+    "preview_log": "asar-core-cli-r1.preview.txt",
+    "steps": [
+      {
+        "step": "rr-asar-analyze",
+        "elapsed_ms": 999,
+        "exit_code": 0,
+        "output_bytes": 16032,
+        "output_sha256": "A1E83DB5DFDFF7A255C92E413B28C2B596BDBA7CEEEE784E5C747A0936680D25",
+        "log_path": "asar-core-cli-r1-rr-asar-analyze.log"
+      },
+      {
+        "step": "rr-asar-javascript",
+        "elapsed_ms": 734,
+        "exit_code": 0,
+        "output_bytes": 9533,
+        "output_sha256": "0F4F54831ACA7F5F934329362259FF2451ECE1B80A9C97DDB11D21BFE656A138",
+        "log_path": "asar-core-cli-r1-rr-asar-javascript.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "mixed",
+    "repetition": 1,
+    "order": "rep-1-asar-order-3",
+    "wall_ms": 1438,
+    "subprocess_ms": 1427,
+    "tool_calls": 4,
+    "output_bytes": 25960,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "node-asar-extract=87;ripgrep-bundle-facts=34;rr-asar-analyze=643;rr-asar-javascript=663",
+    "preview_log": "asar-mixed-r1.preview.txt",
+    "steps": [
+      {
+        "step": "node-asar-extract",
+        "elapsed_ms": 87,
+        "exit_code": 0,
+        "output_bytes": 109,
+        "output_sha256": "5B5802F2DE7C6D597F97D2BA220B37E1E29DE65B343B01415499AC5226F2DD10",
+        "log_path": "asar-mixed-r1-node-asar-extract.log"
+      },
+      {
+        "step": "ripgrep-bundle-facts",
+        "elapsed_ms": 34,
+        "exit_code": 0,
+        "output_bytes": 286,
+        "output_sha256": "3826A38ED602794DD1786CC01846B8F3E83ACAD896CD7FC79DC6FA5F1EFEB7B0",
+        "log_path": "asar-mixed-r1-ripgrep-bundle-facts.log"
+      },
+      {
+        "step": "rr-asar-analyze",
+        "elapsed_ms": 643,
+        "exit_code": 0,
+        "output_bytes": 16032,
+        "output_sha256": "A1E83DB5DFDFF7A255C92E413B28C2B596BDBA7CEEEE784E5C747A0936680D25",
+        "log_path": "asar-mixed-r1-rr-asar-analyze.log"
+      },
+      {
+        "step": "rr-asar-javascript",
+        "elapsed_ms": 663,
+        "exit_code": 0,
+        "output_bytes": 9533,
+        "output_sha256": "0F4F54831ACA7F5F934329362259FF2451ECE1B80A9C97DDB11D21BFE656A138",
+        "log_path": "asar-mixed-r1-rr-asar-javascript.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "fast",
+    "repetition": 1,
+    "order": "rep-1-native-order-1",
+    "wall_ms": 326,
+    "subprocess_ms": 324,
+    "tool_calls": 1,
+    "output_bytes": 2263,
+    "retained_bytes": 2263,
+    "preview_truncated": false,
+    "step_ms": "radare2-native-inventory=324",
+    "preview_log": "native-fast-r1.preview.txt",
+    "steps": [
+      {
+        "step": "radare2-native-inventory",
+        "elapsed_ms": 324,
+        "exit_code": 0,
+        "output_bytes": 2263,
+        "output_sha256": "DC01356ADBDE4791C55B20EA090FC319B79B714D19167305D871FAFF70326641",
+        "log_path": "native-fast-r1-radare2-native-inventory.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "core-cli",
+    "repetition": 1,
+    "order": "rep-1-native-order-2",
+    "wall_ms": 2509,
+    "subprocess_ms": 2434,
+    "tool_calls": 2,
+    "output_bytes": 3229,
+    "retained_bytes": 3229,
+    "preview_truncated": false,
+    "step_ms": "rr-target-identify=695;rr-die-scan=1739",
+    "preview_log": "native-core-cli-r1.preview.txt",
+    "steps": [
+      {
+        "step": "rr-target-identify",
+        "elapsed_ms": 695,
+        "exit_code": 0,
+        "output_bytes": 1330,
+        "output_sha256": "62147A00C1CF13D22371E1F76E9A689D18CBB59FAABB122F0EC29587FD9C115B",
+        "log_path": "native-core-cli-r1-rr-target-identify.log"
+      },
+      {
+        "step": "rr-die-scan",
+        "elapsed_ms": 1739,
+        "exit_code": 0,
+        "output_bytes": 1899,
+        "output_sha256": "13E0DFCBFA1527F78338CC694A257E0AF7FEB627738722AD0E6D77CF07638950",
+        "log_path": "native-core-cli-r1-rr-die-scan.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "mixed",
+    "repetition": 1,
+    "order": "rep-1-native-order-3",
+    "wall_ms": 3790,
+    "subprocess_ms": 3781,
+    "tool_calls": 3,
+    "output_bytes": 5492,
+    "retained_bytes": 5492,
+    "preview_truncated": false,
+    "step_ms": "radare2-native-inventory=290;rr-target-identify=788;rr-die-scan=2703",
+    "preview_log": "native-mixed-r1.preview.txt",
+    "steps": [
+      {
+        "step": "radare2-native-inventory",
+        "elapsed_ms": 290,
+        "exit_code": 0,
+        "output_bytes": 2263,
+        "output_sha256": "DC01356ADBDE4791C55B20EA090FC319B79B714D19167305D871FAFF70326641",
+        "log_path": "native-mixed-r1-radare2-native-inventory.log"
+      },
+      {
+        "step": "rr-target-identify",
+        "elapsed_ms": 788,
+        "exit_code": 0,
+        "output_bytes": 1330,
+        "output_sha256": "62147A00C1CF13D22371E1F76E9A689D18CBB59FAABB122F0EC29587FD9C115B",
+        "log_path": "native-mixed-r1-rr-target-identify.log"
+      },
+      {
+        "step": "rr-die-scan",
+        "elapsed_ms": 2703,
+        "exit_code": 0,
+        "output_bytes": 1899,
+        "output_sha256": "6F70309C0DA2CAA40F1A71A1DA6E65560149B178A47DC514369436AAD13B5F7B",
+        "log_path": "native-mixed-r1-rr-die-scan.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "mixed",
+    "repetition": 1,
+    "order": "rep-1-android-order-1",
+    "wall_ms": 3268,
+    "subprocess_ms": 3260,
+    "tool_calls": 3,
+    "output_bytes": 11212,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "powershell-apk-zip-inventory=694;rr-apk-manifest=1233;rr-apk-dex-methods=1333",
+    "preview_log": "android-mixed-r1.preview.txt",
+    "steps": [
+      {
+        "step": "powershell-apk-zip-inventory",
+        "elapsed_ms": 694,
+        "exit_code": 0,
+        "output_bytes": 595,
+        "output_sha256": "F0BA355F7878D159F4354DDB265C0239DAD6B62B15D31B56297B388F55A505B2",
+        "log_path": "android-mixed-r1-powershell-apk-zip-inventory.log"
+      },
+      {
+        "step": "rr-apk-manifest",
+        "elapsed_ms": 1233,
+        "exit_code": 0,
+        "output_bytes": 7543,
+        "output_sha256": "FFABCD6B6506406F89391DD489EC17C898DB842E5DA8110C5F6B90BD691F8CEB",
+        "log_path": "android-mixed-r1-rr-apk-manifest.log"
+      },
+      {
+        "step": "rr-apk-dex-methods",
+        "elapsed_ms": 1333,
+        "exit_code": 0,
+        "output_bytes": 3074,
+        "output_sha256": "F5C590A38FC173D5419BB3EA06DE6C383826B936F21962ED5FE62D53B906D075",
+        "log_path": "android-mixed-r1-rr-apk-dex-methods.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "core-cli",
+    "repetition": 1,
+    "order": "rep-1-android-order-2",
+    "wall_ms": 3213,
+    "subprocess_ms": 3207,
+    "tool_calls": 2,
+    "output_bytes": 10617,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-apk-manifest=1358;rr-apk-dex-methods=1849",
+    "preview_log": "android-core-cli-r1.preview.txt",
+    "steps": [
+      {
+        "step": "rr-apk-manifest",
+        "elapsed_ms": 1358,
+        "exit_code": 0,
+        "output_bytes": 7543,
+        "output_sha256": "FFABCD6B6506406F89391DD489EC17C898DB842E5DA8110C5F6B90BD691F8CEB",
+        "log_path": "android-core-cli-r1-rr-apk-manifest.log"
+      },
+      {
+        "step": "rr-apk-dex-methods",
+        "elapsed_ms": 1849,
+        "exit_code": 0,
+        "output_bytes": 3074,
+        "output_sha256": "F5C590A38FC173D5419BB3EA06DE6C383826B936F21962ED5FE62D53B906D075",
+        "log_path": "android-core-cli-r1-rr-apk-dex-methods.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "fast",
+    "repetition": 1,
+    "order": "rep-1-android-order-3",
+    "wall_ms": 805,
+    "subprocess_ms": 801,
+    "tool_calls": 1,
+    "output_bytes": 595,
+    "retained_bytes": 595,
+    "preview_truncated": false,
+    "step_ms": "powershell-apk-zip-inventory=801",
+    "preview_log": "android-fast-r1.preview.txt",
+    "steps": [
+      {
+        "step": "powershell-apk-zip-inventory",
+        "elapsed_ms": 801,
+        "exit_code": 0,
+        "output_bytes": 595,
+        "output_sha256": "F0BA355F7878D159F4354DDB265C0239DAD6B62B15D31B56297B388F55A505B2",
+        "log_path": "android-fast-r1-powershell-apk-zip-inventory.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "fast",
+    "repetition": 2,
+    "order": "rep-2-go-order-1",
+    "wall_ms": 96,
+    "subprocess_ms": 94,
+    "tool_calls": 1,
+    "output_bytes": 390,
+    "retained_bytes": 390,
+    "preview_truncated": false,
+    "step_ms": "go-version-m=94",
+    "preview_log": "go-fast-r2.preview.txt",
+    "steps": [
+      {
+        "step": "go-version-m",
+        "elapsed_ms": 94,
+        "exit_code": 0,
+        "output_bytes": 390,
+        "output_sha256": "0D49ADF5ADBD7FDE66143FC56D68E1FBF788758AE892A1D5414F7F9DBB48CFE9",
+        "log_path": "go-fast-r2-go-version-m.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "mixed",
+    "repetition": 2,
+    "order": "rep-2-go-order-2",
+    "wall_ms": 1990,
+    "subprocess_ms": 1984,
+    "tool_calls": 2,
+    "output_bytes": 15530,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "go-version-m=107;rr-go-records=1877",
+    "preview_log": "go-mixed-r2.preview.txt",
+    "steps": [
+      {
+        "step": "go-version-m",
+        "elapsed_ms": 107,
+        "exit_code": 0,
+        "output_bytes": 390,
+        "output_sha256": "0D49ADF5ADBD7FDE66143FC56D68E1FBF788758AE892A1D5414F7F9DBB48CFE9",
+        "log_path": "go-mixed-r2-go-version-m.log"
+      },
+      {
+        "step": "rr-go-records",
+        "elapsed_ms": 1877,
+        "exit_code": 0,
+        "output_bytes": 15140,
+        "output_sha256": "35C47D17B40E006E081324297ADE8EBEFD9652DAAE932303A62906B85A8CF38C",
+        "log_path": "go-mixed-r2-rr-go-records.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "core-cli",
+    "repetition": 2,
+    "order": "rep-2-go-order-3",
+    "wall_ms": 1749,
+    "subprocess_ms": 1746,
+    "tool_calls": 1,
+    "output_bytes": 15140,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-go-records=1746",
+    "preview_log": "go-core-cli-r2.preview.txt",
+    "steps": [
+      {
+        "step": "rr-go-records",
+        "elapsed_ms": 1746,
+        "exit_code": 0,
+        "output_bytes": 15140,
+        "output_sha256": "35C47D17B40E006E081324297ADE8EBEFD9652DAAE932303A62906B85A8CF38C",
+        "log_path": "go-core-cli-r2-rr-go-records.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "fast",
+    "repetition": 2,
+    "order": "rep-2-asar-order-1",
+    "wall_ms": 143,
+    "subprocess_ms": 137,
+    "tool_calls": 2,
+    "output_bytes": 395,
+    "retained_bytes": 395,
+    "preview_truncated": false,
+    "step_ms": "node-asar-extract=95;ripgrep-bundle-facts=42",
+    "preview_log": "asar-fast-r2.preview.txt",
+    "steps": [
+      {
+        "step": "node-asar-extract",
+        "elapsed_ms": 95,
+        "exit_code": 0,
+        "output_bytes": 109,
+        "output_sha256": "5B5802F2DE7C6D597F97D2BA220B37E1E29DE65B343B01415499AC5226F2DD10",
+        "log_path": "asar-fast-r2-node-asar-extract.log"
+      },
+      {
+        "step": "ripgrep-bundle-facts",
+        "elapsed_ms": 42,
+        "exit_code": 0,
+        "output_bytes": 286,
+        "output_sha256": "3826A38ED602794DD1786CC01846B8F3E83ACAD896CD7FC79DC6FA5F1EFEB7B0",
+        "log_path": "asar-fast-r2-ripgrep-bundle-facts.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "core-cli",
+    "repetition": 2,
+    "order": "rep-2-asar-order-2",
+    "wall_ms": 3578,
+    "subprocess_ms": 3572,
+    "tool_calls": 2,
+    "output_bytes": 25565,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-asar-analyze=1768;rr-asar-javascript=1804",
+    "preview_log": "asar-core-cli-r2.preview.txt",
+    "steps": [
+      {
+        "step": "rr-asar-analyze",
+        "elapsed_ms": 1768,
+        "exit_code": 0,
+        "output_bytes": 16032,
+        "output_sha256": "A1E83DB5DFDFF7A255C92E413B28C2B596BDBA7CEEEE784E5C747A0936680D25",
+        "log_path": "asar-core-cli-r2-rr-asar-analyze.log"
+      },
+      {
+        "step": "rr-asar-javascript",
+        "elapsed_ms": 1804,
+        "exit_code": 0,
+        "output_bytes": 9533,
+        "output_sha256": "0F4F54831ACA7F5F934329362259FF2451ECE1B80A9C97DDB11D21BFE656A138",
+        "log_path": "asar-core-cli-r2-rr-asar-javascript.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "mixed",
+    "repetition": 2,
+    "order": "rep-2-asar-order-3",
+    "wall_ms": 3565,
+    "subprocess_ms": 3550,
+    "tool_calls": 4,
+    "output_bytes": 25960,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "node-asar-extract=95;ripgrep-bundle-facts=42;rr-asar-analyze=1680;rr-asar-javascript=1733",
+    "preview_log": "asar-mixed-r2.preview.txt",
+    "steps": [
+      {
+        "step": "node-asar-extract",
+        "elapsed_ms": 95,
+        "exit_code": 0,
+        "output_bytes": 109,
+        "output_sha256": "5B5802F2DE7C6D597F97D2BA220B37E1E29DE65B343B01415499AC5226F2DD10",
+        "log_path": "asar-mixed-r2-node-asar-extract.log"
+      },
+      {
+        "step": "ripgrep-bundle-facts",
+        "elapsed_ms": 42,
+        "exit_code": 0,
+        "output_bytes": 286,
+        "output_sha256": "3826A38ED602794DD1786CC01846B8F3E83ACAD896CD7FC79DC6FA5F1EFEB7B0",
+        "log_path": "asar-mixed-r2-ripgrep-bundle-facts.log"
+      },
+      {
+        "step": "rr-asar-analyze",
+        "elapsed_ms": 1680,
+        "exit_code": 0,
+        "output_bytes": 16032,
+        "output_sha256": "A1E83DB5DFDFF7A255C92E413B28C2B596BDBA7CEEEE784E5C747A0936680D25",
+        "log_path": "asar-mixed-r2-rr-asar-analyze.log"
+      },
+      {
+        "step": "rr-asar-javascript",
+        "elapsed_ms": 1733,
+        "exit_code": 0,
+        "output_bytes": 9533,
+        "output_sha256": "0F4F54831ACA7F5F934329362259FF2451ECE1B80A9C97DDB11D21BFE656A138",
+        "log_path": "asar-mixed-r2-rr-asar-javascript.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "core-cli",
+    "repetition": 2,
+    "order": "rep-2-native-order-1",
+    "wall_ms": 5768,
+    "subprocess_ms": 5761,
+    "tool_calls": 2,
+    "output_bytes": 3229,
+    "retained_bytes": 3229,
+    "preview_truncated": false,
+    "step_ms": "rr-target-identify=1738;rr-die-scan=4023",
+    "preview_log": "native-core-cli-r2.preview.txt",
+    "steps": [
+      {
+        "step": "rr-target-identify",
+        "elapsed_ms": 1738,
+        "exit_code": 0,
+        "output_bytes": 1330,
+        "output_sha256": "62147A00C1CF13D22371E1F76E9A689D18CBB59FAABB122F0EC29587FD9C115B",
+        "log_path": "native-core-cli-r2-rr-target-identify.log"
+      },
+      {
+        "step": "rr-die-scan",
+        "elapsed_ms": 4023,
+        "exit_code": 0,
+        "output_bytes": 1899,
+        "output_sha256": "548D1FD2C764197DCE13562822AAFBEF3B71E80ACB0D70B7F8E3A52D2EFE8E0F",
+        "log_path": "native-core-cli-r2-rr-die-scan.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "fast",
+    "repetition": 2,
+    "order": "rep-2-native-order-2",
+    "wall_ms": 443,
+    "subprocess_ms": 441,
+    "tool_calls": 1,
+    "output_bytes": 2263,
+    "retained_bytes": 2263,
+    "preview_truncated": false,
+    "step_ms": "radare2-native-inventory=441",
+    "preview_log": "native-fast-r2.preview.txt",
+    "steps": [
+      {
+        "step": "radare2-native-inventory",
+        "elapsed_ms": 441,
+        "exit_code": 0,
+        "output_bytes": 2263,
+        "output_sha256": "DC01356ADBDE4791C55B20EA090FC319B79B714D19167305D871FAFF70326641",
+        "log_path": "native-fast-r2-radare2-native-inventory.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "mixed",
+    "repetition": 2,
+    "order": "rep-2-native-order-3",
+    "wall_ms": 4801,
+    "subprocess_ms": 4794,
+    "tool_calls": 3,
+    "output_bytes": 5492,
+    "retained_bytes": 5492,
+    "preview_truncated": false,
+    "step_ms": "radare2-native-inventory=351;rr-target-identify=1420;rr-die-scan=3023",
+    "preview_log": "native-mixed-r2.preview.txt",
+    "steps": [
+      {
+        "step": "radare2-native-inventory",
+        "elapsed_ms": 351,
+        "exit_code": 0,
+        "output_bytes": 2263,
+        "output_sha256": "DC01356ADBDE4791C55B20EA090FC319B79B714D19167305D871FAFF70326641",
+        "log_path": "native-mixed-r2-radare2-native-inventory.log"
+      },
+      {
+        "step": "rr-target-identify",
+        "elapsed_ms": 1420,
+        "exit_code": 0,
+        "output_bytes": 1330,
+        "output_sha256": "62147A00C1CF13D22371E1F76E9A689D18CBB59FAABB122F0EC29587FD9C115B",
+        "log_path": "native-mixed-r2-rr-target-identify.log"
+      },
+      {
+        "step": "rr-die-scan",
+        "elapsed_ms": 3023,
+        "exit_code": 0,
+        "output_bytes": 1899,
+        "output_sha256": "23401F6D250414BE8C8BCBF6BAD4E766339627FEA0B344FBFCC09EAA64883C00",
+        "log_path": "native-mixed-r2-rr-die-scan.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "mixed",
+    "repetition": 2,
+    "order": "rep-2-android-order-1",
+    "wall_ms": 3780,
+    "subprocess_ms": 3770,
+    "tool_calls": 3,
+    "output_bytes": 11212,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "powershell-apk-zip-inventory=949;rr-apk-manifest=1764;rr-apk-dex-methods=1057",
+    "preview_log": "android-mixed-r2.preview.txt",
+    "steps": [
+      {
+        "step": "powershell-apk-zip-inventory",
+        "elapsed_ms": 949,
+        "exit_code": 0,
+        "output_bytes": 595,
+        "output_sha256": "F0BA355F7878D159F4354DDB265C0239DAD6B62B15D31B56297B388F55A505B2",
+        "log_path": "android-mixed-r2-powershell-apk-zip-inventory.log"
+      },
+      {
+        "step": "rr-apk-manifest",
+        "elapsed_ms": 1764,
+        "exit_code": 0,
+        "output_bytes": 7543,
+        "output_sha256": "FFABCD6B6506406F89391DD489EC17C898DB842E5DA8110C5F6B90BD691F8CEB",
+        "log_path": "android-mixed-r2-rr-apk-manifest.log"
+      },
+      {
+        "step": "rr-apk-dex-methods",
+        "elapsed_ms": 1057,
+        "exit_code": 0,
+        "output_bytes": 3074,
+        "output_sha256": "F5C590A38FC173D5419BB3EA06DE6C383826B936F21962ED5FE62D53B906D075",
+        "log_path": "android-mixed-r2-rr-apk-dex-methods.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "core-cli",
+    "repetition": 2,
+    "order": "rep-2-android-order-2",
+    "wall_ms": 2279,
+    "subprocess_ms": 2274,
+    "tool_calls": 2,
+    "output_bytes": 10617,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-apk-manifest=1311;rr-apk-dex-methods=963",
+    "preview_log": "android-core-cli-r2.preview.txt",
+    "steps": [
+      {
+        "step": "rr-apk-manifest",
+        "elapsed_ms": 1311,
+        "exit_code": 0,
+        "output_bytes": 7543,
+        "output_sha256": "FFABCD6B6506406F89391DD489EC17C898DB842E5DA8110C5F6B90BD691F8CEB",
+        "log_path": "android-core-cli-r2-rr-apk-manifest.log"
+      },
+      {
+        "step": "rr-apk-dex-methods",
+        "elapsed_ms": 963,
+        "exit_code": 0,
+        "output_bytes": 3074,
+        "output_sha256": "F5C590A38FC173D5419BB3EA06DE6C383826B936F21962ED5FE62D53B906D075",
+        "log_path": "android-core-cli-r2-rr-apk-dex-methods.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "fast",
+    "repetition": 2,
+    "order": "rep-2-android-order-3",
+    "wall_ms": 517,
+    "subprocess_ms": 515,
+    "tool_calls": 1,
+    "output_bytes": 595,
+    "retained_bytes": 595,
+    "preview_truncated": false,
+    "step_ms": "powershell-apk-zip-inventory=515",
+    "preview_log": "android-fast-r2.preview.txt",
+    "steps": [
+      {
+        "step": "powershell-apk-zip-inventory",
+        "elapsed_ms": 515,
+        "exit_code": 0,
+        "output_bytes": 595,
+        "output_sha256": "F0BA355F7878D159F4354DDB265C0239DAD6B62B15D31B56297B388F55A505B2",
+        "log_path": "android-fast-r2-powershell-apk-zip-inventory.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "mixed",
+    "repetition": 3,
+    "order": "rep-3-go-order-1",
+    "wall_ms": 884,
+    "subprocess_ms": 878,
+    "tool_calls": 2,
+    "output_bytes": 15530,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "go-version-m=59;rr-go-records=819",
+    "preview_log": "go-mixed-r3.preview.txt",
+    "steps": [
+      {
+        "step": "go-version-m",
+        "elapsed_ms": 59,
+        "exit_code": 0,
+        "output_bytes": 390,
+        "output_sha256": "0D49ADF5ADBD7FDE66143FC56D68E1FBF788758AE892A1D5414F7F9DBB48CFE9",
+        "log_path": "go-mixed-r3-go-version-m.log"
+      },
+      {
+        "step": "rr-go-records",
+        "elapsed_ms": 819,
+        "exit_code": 0,
+        "output_bytes": 15140,
+        "output_sha256": "35C47D17B40E006E081324297ADE8EBEFD9652DAAE932303A62906B85A8CF38C",
+        "log_path": "go-mixed-r3-rr-go-records.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "fast",
+    "repetition": 3,
+    "order": "rep-3-go-order-2",
+    "wall_ms": 59,
+    "subprocess_ms": 57,
+    "tool_calls": 1,
+    "output_bytes": 390,
+    "retained_bytes": 390,
+    "preview_truncated": false,
+    "step_ms": "go-version-m=57",
+    "preview_log": "go-fast-r3.preview.txt",
+    "steps": [
+      {
+        "step": "go-version-m",
+        "elapsed_ms": 57,
+        "exit_code": 0,
+        "output_bytes": 390,
+        "output_sha256": "0D49ADF5ADBD7FDE66143FC56D68E1FBF788758AE892A1D5414F7F9DBB48CFE9",
+        "log_path": "go-fast-r3-go-version-m.log"
+      }
+    ]
+  },
+  {
+    "task": "go",
+    "arm": "core-cli",
+    "repetition": 3,
+    "order": "rep-3-go-order-3",
+    "wall_ms": 953,
+    "subprocess_ms": 950,
+    "tool_calls": 1,
+    "output_bytes": 15140,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-go-records=950",
+    "preview_log": "go-core-cli-r3.preview.txt",
+    "steps": [
+      {
+        "step": "rr-go-records",
+        "elapsed_ms": 950,
+        "exit_code": 0,
+        "output_bytes": 15140,
+        "output_sha256": "35C47D17B40E006E081324297ADE8EBEFD9652DAAE932303A62906B85A8CF38C",
+        "log_path": "go-core-cli-r3-rr-go-records.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "fast",
+    "repetition": 3,
+    "order": "rep-3-asar-order-1",
+    "wall_ms": 141,
+    "subprocess_ms": 134,
+    "tool_calls": 2,
+    "output_bytes": 395,
+    "retained_bytes": 395,
+    "preview_truncated": false,
+    "step_ms": "node-asar-extract=96;ripgrep-bundle-facts=38",
+    "preview_log": "asar-fast-r3.preview.txt",
+    "steps": [
+      {
+        "step": "node-asar-extract",
+        "elapsed_ms": 96,
+        "exit_code": 0,
+        "output_bytes": 109,
+        "output_sha256": "5B5802F2DE7C6D597F97D2BA220B37E1E29DE65B343B01415499AC5226F2DD10",
+        "log_path": "asar-fast-r3-node-asar-extract.log"
+      },
+      {
+        "step": "ripgrep-bundle-facts",
+        "elapsed_ms": 38,
+        "exit_code": 0,
+        "output_bytes": 286,
+        "output_sha256": "3826A38ED602794DD1786CC01846B8F3E83ACAD896CD7FC79DC6FA5F1EFEB7B0",
+        "log_path": "asar-fast-r3-ripgrep-bundle-facts.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "mixed",
+    "repetition": 3,
+    "order": "rep-3-asar-order-2",
+    "wall_ms": 1646,
+    "subprocess_ms": 1634,
+    "tool_calls": 4,
+    "output_bytes": 25960,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "node-asar-extract=108;ripgrep-bundle-facts=40;rr-asar-analyze=897;rr-asar-javascript=589",
+    "preview_log": "asar-mixed-r3.preview.txt",
+    "steps": [
+      {
+        "step": "node-asar-extract",
+        "elapsed_ms": 108,
+        "exit_code": 0,
+        "output_bytes": 109,
+        "output_sha256": "5B5802F2DE7C6D597F97D2BA220B37E1E29DE65B343B01415499AC5226F2DD10",
+        "log_path": "asar-mixed-r3-node-asar-extract.log"
+      },
+      {
+        "step": "ripgrep-bundle-facts",
+        "elapsed_ms": 40,
+        "exit_code": 0,
+        "output_bytes": 286,
+        "output_sha256": "3826A38ED602794DD1786CC01846B8F3E83ACAD896CD7FC79DC6FA5F1EFEB7B0",
+        "log_path": "asar-mixed-r3-ripgrep-bundle-facts.log"
+      },
+      {
+        "step": "rr-asar-analyze",
+        "elapsed_ms": 897,
+        "exit_code": 0,
+        "output_bytes": 16032,
+        "output_sha256": "A1E83DB5DFDFF7A255C92E413B28C2B596BDBA7CEEEE784E5C747A0936680D25",
+        "log_path": "asar-mixed-r3-rr-asar-analyze.log"
+      },
+      {
+        "step": "rr-asar-javascript",
+        "elapsed_ms": 589,
+        "exit_code": 0,
+        "output_bytes": 9533,
+        "output_sha256": "0F4F54831ACA7F5F934329362259FF2451ECE1B80A9C97DDB11D21BFE656A138",
+        "log_path": "asar-mixed-r3-rr-asar-javascript.log"
+      }
+    ]
+  },
+  {
+    "task": "asar",
+    "arm": "core-cli",
+    "repetition": 3,
+    "order": "rep-3-asar-order-3",
+    "wall_ms": 1431,
+    "subprocess_ms": 1425,
+    "tool_calls": 2,
+    "output_bytes": 25565,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-asar-analyze=755;rr-asar-javascript=670",
+    "preview_log": "asar-core-cli-r3.preview.txt",
+    "steps": [
+      {
+        "step": "rr-asar-analyze",
+        "elapsed_ms": 755,
+        "exit_code": 0,
+        "output_bytes": 16032,
+        "output_sha256": "A1E83DB5DFDFF7A255C92E413B28C2B596BDBA7CEEEE784E5C747A0936680D25",
+        "log_path": "asar-core-cli-r3-rr-asar-analyze.log"
+      },
+      {
+        "step": "rr-asar-javascript",
+        "elapsed_ms": 670,
+        "exit_code": 0,
+        "output_bytes": 9533,
+        "output_sha256": "0F4F54831ACA7F5F934329362259FF2451ECE1B80A9C97DDB11D21BFE656A138",
+        "log_path": "asar-core-cli-r3-rr-asar-javascript.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "mixed",
+    "repetition": 3,
+    "order": "rep-3-native-order-1",
+    "wall_ms": 2835,
+    "subprocess_ms": 2828,
+    "tool_calls": 3,
+    "output_bytes": 5492,
+    "retained_bytes": 5492,
+    "preview_truncated": false,
+    "step_ms": "radare2-native-inventory=308;rr-target-identify=831;rr-die-scan=1689",
+    "preview_log": "native-mixed-r3.preview.txt",
+    "steps": [
+      {
+        "step": "radare2-native-inventory",
+        "elapsed_ms": 308,
+        "exit_code": 0,
+        "output_bytes": 2263,
+        "output_sha256": "DC01356ADBDE4791C55B20EA090FC319B79B714D19167305D871FAFF70326641",
+        "log_path": "native-mixed-r3-radare2-native-inventory.log"
+      },
+      {
+        "step": "rr-target-identify",
+        "elapsed_ms": 831,
+        "exit_code": 0,
+        "output_bytes": 1330,
+        "output_sha256": "62147A00C1CF13D22371E1F76E9A689D18CBB59FAABB122F0EC29587FD9C115B",
+        "log_path": "native-mixed-r3-rr-target-identify.log"
+      },
+      {
+        "step": "rr-die-scan",
+        "elapsed_ms": 1689,
+        "exit_code": 0,
+        "output_bytes": 1899,
+        "output_sha256": "AE6391EE81C5C6BE4673EAAD708FD94A1D20554B1209789F8090277754BAAFED",
+        "log_path": "native-mixed-r3-rr-die-scan.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "fast",
+    "repetition": 3,
+    "order": "rep-3-native-order-2",
+    "wall_ms": 301,
+    "subprocess_ms": 299,
+    "tool_calls": 1,
+    "output_bytes": 2263,
+    "retained_bytes": 2263,
+    "preview_truncated": false,
+    "step_ms": "radare2-native-inventory=299",
+    "preview_log": "native-fast-r3.preview.txt",
+    "steps": [
+      {
+        "step": "radare2-native-inventory",
+        "elapsed_ms": 299,
+        "exit_code": 0,
+        "output_bytes": 2263,
+        "output_sha256": "DC01356ADBDE4791C55B20EA090FC319B79B714D19167305D871FAFF70326641",
+        "log_path": "native-fast-r3-radare2-native-inventory.log"
+      }
+    ]
+  },
+  {
+    "task": "native",
+    "arm": "core-cli",
+    "repetition": 3,
+    "order": "rep-3-native-order-3",
+    "wall_ms": 2407,
+    "subprocess_ms": 2401,
+    "tool_calls": 2,
+    "output_bytes": 3228,
+    "retained_bytes": 3228,
+    "preview_truncated": false,
+    "step_ms": "rr-target-identify=843;rr-die-scan=1558",
+    "preview_log": "native-core-cli-r3.preview.txt",
+    "steps": [
+      {
+        "step": "rr-target-identify",
+        "elapsed_ms": 843,
+        "exit_code": 0,
+        "output_bytes": 1330,
+        "output_sha256": "62147A00C1CF13D22371E1F76E9A689D18CBB59FAABB122F0EC29587FD9C115B",
+        "log_path": "native-core-cli-r3-rr-target-identify.log"
+      },
+      {
+        "step": "rr-die-scan",
+        "elapsed_ms": 1558,
+        "exit_code": 0,
+        "output_bytes": 1898,
+        "output_sha256": "C1CC3D426F48386A508BF5137F1D64A9D59C33E924951925815D6E5C97263C36",
+        "log_path": "native-core-cli-r3-rr-die-scan.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "core-cli",
+    "repetition": 3,
+    "order": "rep-3-android-order-1",
+    "wall_ms": 1247,
+    "subprocess_ms": 1237,
+    "tool_calls": 2,
+    "output_bytes": 10617,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "rr-apk-manifest=520;rr-apk-dex-methods=717",
+    "preview_log": "android-core-cli-r3.preview.txt",
+    "steps": [
+      {
+        "step": "rr-apk-manifest",
+        "elapsed_ms": 520,
+        "exit_code": 0,
+        "output_bytes": 7543,
+        "output_sha256": "FFABCD6B6506406F89391DD489EC17C898DB842E5DA8110C5F6B90BD691F8CEB",
+        "log_path": "android-core-cli-r3-rr-apk-manifest.log"
+      },
+      {
+        "step": "rr-apk-dex-methods",
+        "elapsed_ms": 717,
+        "exit_code": 0,
+        "output_bytes": 3074,
+        "output_sha256": "F5C590A38FC173D5419BB3EA06DE6C383826B936F21962ED5FE62D53B906D075",
+        "log_path": "android-core-cli-r3-rr-apk-dex-methods.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "mixed",
+    "repetition": 3,
+    "order": "rep-3-android-order-2",
+    "wall_ms": 1668,
+    "subprocess_ms": 1661,
+    "tool_calls": 3,
+    "output_bytes": 11212,
+    "retained_bytes": 8192,
+    "preview_truncated": true,
+    "step_ms": "powershell-apk-zip-inventory=524;rr-apk-manifest=535;rr-apk-dex-methods=602",
+    "preview_log": "android-mixed-r3.preview.txt",
+    "steps": [
+      {
+        "step": "powershell-apk-zip-inventory",
+        "elapsed_ms": 524,
+        "exit_code": 0,
+        "output_bytes": 595,
+        "output_sha256": "F0BA355F7878D159F4354DDB265C0239DAD6B62B15D31B56297B388F55A505B2",
+        "log_path": "android-mixed-r3-powershell-apk-zip-inventory.log"
+      },
+      {
+        "step": "rr-apk-manifest",
+        "elapsed_ms": 535,
+        "exit_code": 0,
+        "output_bytes": 7543,
+        "output_sha256": "FFABCD6B6506406F89391DD489EC17C898DB842E5DA8110C5F6B90BD691F8CEB",
+        "log_path": "android-mixed-r3-rr-apk-manifest.log"
+      },
+      {
+        "step": "rr-apk-dex-methods",
+        "elapsed_ms": 602,
+        "exit_code": 0,
+        "output_bytes": 3074,
+        "output_sha256": "F5C590A38FC173D5419BB3EA06DE6C383826B936F21962ED5FE62D53B906D075",
+        "log_path": "android-mixed-r3-rr-apk-dex-methods.log"
+      }
+    ]
+  },
+  {
+    "task": "android",
+    "arm": "fast",
+    "repetition": 3,
+    "order": "rep-3-android-order-3",
+    "wall_ms": 496,
+    "subprocess_ms": 494,
+    "tool_calls": 1,
+    "output_bytes": 595,
+    "retained_bytes": 595,
+    "preview_truncated": false,
+    "step_ms": "powershell-apk-zip-inventory=494",
+    "preview_log": "android-fast-r3.preview.txt",
+    "steps": [
+      {
+        "step": "powershell-apk-zip-inventory",
+        "elapsed_ms": 494,
+        "exit_code": 0,
+        "output_bytes": 595,
+        "output_sha256": "F0BA355F7878D159F4354DDB265C0239DAD6B62B15D31B56297B388F55A505B2",
+        "log_path": "android-fast-r3-powershell-apk-zip-inventory.log"
+      }
+    ]
+  }
+]

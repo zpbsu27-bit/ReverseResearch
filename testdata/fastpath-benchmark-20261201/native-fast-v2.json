@@ -1,0 +1,60 @@
+{
+  "task": "native-pe",
+  "mode": "Fast-v2-with-iS",
+  "target_sha256": "B5F4CFFDC8864C57A400831C6555880515F24BC9AA38AC08538683DEAD45F840",
+  "target_bytes": 2560,
+  "radare2_sha256": "5a0da4e1e0fd559d393b4a93113a8c1b2b4208c2e6c8db42e747d433563547f4",
+  "repetitions": 3,
+  "warmup_count": 1,
+  "median_wall_ms": 247,
+  "min_wall_ms": 221,
+  "max_wall_ms": 269,
+  "answer_key_complete": true,
+  "runs": [
+    {
+      "repetition": 1,
+      "elapsed_ms": 221,
+      "output_bytes": 2885,
+      "output_sha256": "09A99B8B7165F6A16B8986F52467ECE6780F26DFB33F474D1BFC2976808F1314",
+      "sections_found": [
+        ".text",
+        ".rdata",
+        ".data",
+        ".reloc"
+      ],
+      "import_found": true,
+      "export_found": true,
+      "strings_found": true
+    },
+    {
+      "repetition": 2,
+      "elapsed_ms": 247,
+      "output_bytes": 2885,
+      "output_sha256": "09A99B8B7165F6A16B8986F52467ECE6780F26DFB33F474D1BFC2976808F1314",
+      "sections_found": [
+        ".text",
+        ".rdata",
+        ".data",
+        ".reloc"
+      ],
+      "import_found": true,
+      "export_found": true,
+      "strings_found": true
+    },
+    {
+      "repetition": 3,
+      "elapsed_ms": 269,
+      "output_bytes": 2885,
+      "output_sha256": "09A99B8B7165F6A16B8986F52467ECE6780F26DFB33F474D1BFC2976808F1314",
+      "sections_found": [
+        ".text",
+        ".rdata",
+        ".data",
+        ".reloc"
+      ],
+      "import_found": true,
+      "export_found": true,
+      "strings_found": true
+    }
+  ]
+}

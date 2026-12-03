@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-12-01",
+  "scoring_basis": "人工按固定样本的独立结构化证据逐项核对；候选文本匹配不等同于运行时证明。",
+  "arms": {
+    "fast": "ToolIndex 身份验证通过的轻量只读 CLI/容器清单",
+    "core_cli": "ReverseResearch 本地 CLI 调用既有 Core 能力；不含 MCP 传输",
+    "mixed": "Fast 后补充本轮答案键中尚未覆盖的 Core 证据"
+  },
+  "tasks": [
+    {
+      "task": "go",
+      "artifact_sha256": "340FDCC6366817D8C3031FB1717C9818A4541043918DB279D20AA9C2CF4CFFA5",
+      "claims": [
+        "Go 版本 go1.27.4",
+        "主模块 example.invalid/rr/go-records-probe",
+        "依赖 example.invalid/rr/local v0.0.0",
+        "replace 指向 ./local",
+        "build-info framing、12 条记录、原始来源字节范围与哈希"
+      ],
+      "scores": {
+        "fast": "4/5",
+        "core_cli": "5/5",
+        "mixed": "5/5"
+      }
+    },
+    {
+      "task": "asar",
+      "artifact_sha256": "0C9B3CEA6B5E78DA866FC65480FF6A8B4B21CD4BDF4BF2D43376C362575A3304",
+      "claims": [
+        "Webpack runtime webpackChunkDemo",
+        "模块候选 ID 0 和 1",
+        "模块 0 对模块 1 的静态请求候选",
+        "异步 chunk 候选 lazy",
+        "导出候选 answer 与 value",
+        "AST 事实的原始字节范围、source SHA 与 inferred 状态"
+      ],
+      "scores": {
+        "fast": "5/6",
+        "core_cli": "6/6",
+        "mixed": "6/6"
+      }
+    },
+    {
+      "task": "native",
+      "artifact_sha256": "B5F4CFFDC8864C57A400831C6555880515F24BC9AA38AC08538683DEAD45F840",
+      "claims": [
+        "PE32 / x86 / i386",
+        "导入 KERNEL32.dll!ExitProcess",
+        "导出 SmokeMix",
+        "字符串 mcp-smoke.exe 与 SmokeMix",
+        "节表 .text、.rdata、.data、.reloc"
+      ],
+      "scores": {
+        "fast_baseline": "4/5",
+        "fast_v2_iS": "5/5",
+        "core_cli": "2/5",
+        "mixed_baseline": "5/5"
+      },
+      "note": "36 次主基准的 Native Fast 命令未包含 iS（4/5）；随后 iS 版本独立补测三次并覆盖节表（5/5），该补测不计入 36 次主基准。",
+      "followup": {
+        "mode": "Fast-v2-with-iS",
+        "repetitions": 3,
+        "warmups": 1,
+        "median_wall_ms": 247,
+        "min_wall_ms": 221,
+        "max_wall_ms": 269,
+        "output_bytes": 2885,
+        "answer_key_complete": true
+      }
+    },
+    {
+      "task": "android",
+      "artifact_sha256": "74F1C85851F09E64989B15DD25B9724563961F2D26D0F00BB2996FBF95401269",
+      "claims": [
+        "ZIP 成员、Manifest/DEX/resources.arsc 和 ABI 目录清单",
+        "包名 rrfixture.demo",
+        "权限 android.permission.INTERNET",
+        "组件 rrfixture.demo.Main",
+        "1 个 DEX class definition",
+        "3 个定义方法，包含 nativeProbe 的 native 声明",
+        "4 个方法引用，包含 reference-only 的 referencedOnly"
+      ],
+      "scores": {
+        "fast": "1/7",
+        "core_cli": "6/7",
+        "mixed": "7/7"
+      }
+    }
+  ],
+  "overall": {
+    "claim_total": 23,
+    "fast_baseline": "14/23",
+    "fast_v2_followup": "15/23",
+    "core_cli": "19/23",
+    "mixed_baseline": "23/23"
+  },
+  "limitations": [
+    "四个样本均为小型合成或项目自有测试样本，不代表大型真实目标。",
+    "每个任务/模式三次重复仅支持方向性比较，不宣称统计显著。",
+    "缓存未清理；Go Mixed 结果可能受先行读取产生的缓存效应影响。",
+    "Turns、Tokens、MCP 传输耗时未测量。",
+    "完整命令日志位于本机 .tmp 忽略目录；版本库只保存逐次元数据、哈希、摘要和答案键。"
+  ]
+}

@@ -1,0 +1,1046 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "native-static",
+      "route_id": "native-static",
+      "description": "Fast inventory first; request-specific code semantics escalate to Ghidra/radare2 only when required.",
+      "requirements": [
+        {
+          "id": "target-identity",
+          "kind": "target-identity",
+          "description": "Exact target SHA-256, size, format and architecture are pinned.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": true
+        },
+        {
+          "id": "native-inventory",
+          "kind": "native-inventory",
+          "description": "Native headers, sections, imports/exports and bounded strings are inventoried.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": false,
+          "signals": [
+            "native",
+            "binary",
+            "executable",
+            "pe32",
+            "pe32+",
+            "pe header",
+            "pe sections",
+            "pe imports",
+            "pe exports",
+            "portable executable",
+            "elf",
+            "mach-o",
+            "headers",
+            "sections",
+            "imports",
+            "exports",
+            "strings",
+            "inventory",
+            "decompile",
+            "decompilation",
+            "xref",
+            "call graph",
+            "function analysis",
+            "packer",
+            "节区",
+            "节表",
+            "导入表",
+            "导出表",
+            "导入",
+            "导出",
+            "头部",
+            "字符串",
+            "二进制",
+            "反编译",
+            "交叉引用",
+            "调用图",
+            "函数分析",
+            "壳"
+          ]
+        },
+        {
+          "id": "go-build-info",
+          "kind": "go-build-info",
+          "description": "Go toolchain, main module, dependencies and build settings are read from build metadata.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "signals": [
+            "go binary",
+            "golang",
+            "go version -m",
+            "go build info",
+            "go module",
+            "go.mod",
+            "go 版本",
+            "go 构建信息",
+            "go 模块"
+          ]
+        },
+        {
+          "id": "packer-triage",
+          "kind": "packer-triage",
+          "description": "Packer/compiler signatures and entropy observations are recorded without treating heuristics as proof.",
+          "stage_id": "fast",
+          "minimum_confidence": "derived",
+          "signals": [
+            "packer",
+            "packed",
+            "加壳",
+            "壳特征"
+          ]
+        },
+        {
+          "id": "code-semantics",
+          "kind": "code-semantics",
+          "description": "The requested function, xref, call graph or data-flow claim has source-linked static evidence.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "signals": [
+            "decompile",
+            "decompilation",
+            "xref",
+            "cross-reference",
+            "call graph",
+            "data flow",
+            "function body",
+            "反编译",
+            "交叉引用",
+            "调用图",
+            "数据流",
+            "函数体"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "fast",
+          "title": "Fast Path",
+          "description": "Cheap, bounded, read-only identity and inventory probes. Stop when the requested evidence is complete.",
+          "steps": [
+            {
+              "id": "target-identify",
+              "description": "Freeze target file identity and detected format/architecture.",
+              "commands": [
+                "target_identify"
+              ],
+              "produces": [
+                "target-identity"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "radare2-inventory",
+              "description": "Read native headers and sections; inventory import/export counts and bounded symbol/string samples.",
+              "tools": [
+                "radare2"
+              ],
+              "commands": [
+                "radare2 -q -e bin.relocs.apply=true -c 'ij; iSj; iij; iEj; izj' <target>"
+              ],
+              "produces": [
+                "native-inventory"
+              ]
+            },
+            {
+              "id": "go-build-metadata",
+              "description": "Read Go build metadata without decompiling the executable.",
+              "tools": [
+                "go"
+              ],
+              "commands": [
+                "go version -m <target>"
+              ],
+              "produces": [
+                "go-build-info"
+              ],
+              "optional": true
+            },
+            {
+              "id": "die-signature",
+              "description": "Add bounded packer/compiler signature and entropy triage.",
+              "tools": [
+                "die"
+              ],
+              "commands": [
+                "diec --json <target>; diec --json --info --entropy <target>"
+              ],
+              "produces": [
+                "packer-triage"
+              ],
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Core analysis",
+          "description": "Use the existing Core reverse-engineering owners for requested semantics; do not start a backend until the named gap remains.",
+          "steps": [
+            {
+              "id": "ghidra-inventory",
+              "description": "Fallback inventory when radare2 is unavailable but Ghidra is identity-verified.",
+              "tools": [
+                "ghidra"
+              ],
+              "commands": [
+                "Ghidra import the frozen target; record format, sections, imports and exports."
+              ],
+              "produces": [
+                "native-inventory"
+              ]
+            },
+            {
+              "id": "go-metadata-core",
+              "description": "Built-in Go build-info parser fallback when the Go CLI is unavailable.",
+              "commands": [
+                "app go-read <target> --part records --limit 50; if coverage_complete=false, continue from next_offset bound to the exact target SHA-256 until coverage_complete=true"
+              ],
+              "produces": [
+                "go-build-info"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "ghidra-semantics",
+              "description": "Use the existing Ghidra owner for decompilation, xrefs and data-flow evidence.",
+              "tools": [
+                "ghidra"
+              ],
+              "commands": [
+                "Ghidra import/analyze the frozen target; collect selected function/xref evidence."
+              ],
+              "produces": [
+                "code-semantics"
+              ]
+            },
+            {
+              "id": "radare2-semantics",
+              "description": "Use the existing radare2 owner for selected functions, xrefs and bounded call-flow evidence.",
+              "tools": [
+                "radare2"
+              ],
+              "commands": [
+                "radare2 selected function/xref/call-flow inspection"
+              ],
+              "produces": [
+                "code-semantics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-static",
+      "route_id": "android-static",
+      "description": "Offline APK inventory first; built-in package/DEX readers fill only the declarations requested.",
+      "requirements": [
+        {
+          "id": "target-identity",
+          "kind": "target-identity",
+          "description": "Original APK/split-set SHA-256 and file size are pinned.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": true
+        },
+        {
+          "id": "package-inventory",
+          "kind": "package-inventory",
+          "description": "ZIP members, Manifest/DEX/resources presence and ABI directories are inventoried.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": true
+        },
+        {
+          "id": "manifest-declarations",
+          "kind": "manifest-declarations",
+          "description": "Package name, permissions, components and declared attributes are parsed from the original manifest.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "signals": [
+            "manifest",
+            "permission",
+            "permissions",
+            "component",
+            "包名",
+            "权限",
+            "组件"
+          ]
+        },
+        {
+          "id": "dex-structure",
+          "kind": "dex-structure",
+          "description": "DEX class/method definitions, references and selected instruction bytes are parsed.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "signals": [
+            "dex",
+            "method",
+            "methods",
+            "class",
+            "smali",
+            "native method",
+            "方法",
+            "类",
+            "指令",
+            "引用"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "fast",
+          "title": "Fast Path",
+          "description": "Read-only ZIP/ABI inventory; this does not parse effective manifest values or DEX methods.",
+          "steps": [
+            {
+              "id": "target-identify",
+              "description": "Freeze the original APK identity.",
+              "commands": [
+                "target_identify"
+              ],
+              "produces": [
+                "target-identity"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "apk-container-inventory",
+              "description": "List APK members, DEX files, resource table and ABI directories.",
+              "tools": [
+                "powershell"
+              ],
+              "commands": [
+                "read-only ZIP inventory via System.IO.Compression"
+              ],
+              "produces": [
+                "package-inventory"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Core static readers",
+          "description": "Use the existing built-in offline package and DEX readers; no ADB, install or runtime instrumentation.",
+          "steps": [
+            {
+              "id": "zip-inventory-core",
+              "description": "Built-in archive inventory fallback when PowerShell ZIP inventory is unavailable.",
+              "commands": [
+                "app zip <apk>"
+              ],
+              "produces": [
+                "package-inventory"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "manifest-reader",
+              "description": "Parse Android package manifest and declarations.",
+              "commands": [
+                "app package <apk> --family android --view manifest"
+              ],
+              "produces": [
+                "manifest-declarations"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "dex-reader",
+              "description": "Parse DEX definitions/references and selected instruction/CFG views.",
+              "commands": [
+                "app dex <apk> --entry classes.dex --view methods"
+              ],
+              "produces": [
+                "dex-structure"
+              ],
+              "built_in": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-code",
+      "route_id": "android-code",
+      "description": "Preserve original DEX structure first; use the pinned JADX producer only for explicit source-recovery requests.",
+      "requirements": [
+        {
+          "id": "target-identity",
+          "kind": "target-identity",
+          "description": "Original APK/DEX SHA-256 and selected member identity are pinned.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": true
+        },
+        {
+          "id": "dex-structure",
+          "kind": "dex-structure",
+          "description": "Original DEX definitions, references and method byte ranges are recorded.",
+          "stage_id": "fast",
+          "minimum_confidence": "derived",
+          "default": true
+        },
+        {
+          "id": "method-recovery",
+          "kind": "method-recovery",
+          "description": "Requested Java/Smali source is tied to the exact DEX method identity and producer/runtime identity.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "default": true
+        }
+      ],
+      "stages": [
+        {
+          "id": "fast",
+          "title": "Fast Path",
+          "description": "Pin the artifact and use built-in DEX structural views before starting the optional recovery backend.",
+          "steps": [
+            {
+              "id": "target-identify",
+              "description": "Freeze original package identity.",
+              "commands": [
+                "target_identify"
+              ],
+              "produces": [
+                "target-identity"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "dex-structure",
+              "description": "Read original DEX method index, descriptor, code bytes and structural CFG.",
+              "commands": [
+                "app dex <apk> --entry classes.dex --view methods"
+              ],
+              "produces": [
+                "dex-structure"
+              ],
+              "built_in": true
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "JADX recovery",
+          "description": "Use only the pinned, identity-verified JADX/Java21 profile; no device or runtime claims are inferred.",
+          "steps": [
+            {
+              "id": "jadx-method-recovery",
+              "description": "Recover the explicitly selected method and preserve producer-local identity.",
+              "tools": [
+                "java21",
+                "jadx-headless"
+              ],
+              "commands": [
+                "app android-recover <apk> --view method --class-name <class> --method-name <method>"
+              ],
+              "produces": [
+                "method-recovery"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "js-web",
+      "route_id": "js-web",
+      "description": "Inventory Electron ASAR archives and bounded Webpack/Rspack/esbuild module clues before request-specific AST or HAR escalation.",
+      "requirements": [
+        {
+          "id": "target-identity",
+          "kind": "target-identity",
+          "description": "Source tree/archive SHA-256 and format are pinned.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": true
+        },
+        {
+          "id": "bundle-inventory",
+          "kind": "bundle-inventory",
+          "description": "Electron ASAR entries, integrity declarations, and bounded Webpack module clues are inventoried.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "signals": [
+            "asar",
+            "app.asar",
+            "electron asar",
+            "electron package"
+          ]
+        },
+        {
+          "id": "module-graph",
+          "kind": "module-graph",
+          "description": "Requested module relationships, imports/exports and async chunk candidates are source-linked.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "signals": [
+            "module graph",
+            "dependency graph",
+            "import graph",
+            "export graph",
+            "bundle graph",
+            "async chunk graph",
+            "模块图",
+            "异步 chunk",
+            "导入",
+            "导出"
+          ]
+        },
+        {
+          "id": "network-provenance",
+          "kind": "network-provenance",
+          "description": "Relevant HAR request/response evidence is bound to the capture and exact source/build identity.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "signals": [
+            "har",
+            "request",
+            "response",
+            "network",
+            "api call",
+            "接口请求",
+            "请求",
+            "响应",
+            "网络"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "fast",
+          "title": "Fast Path",
+          "description": "Use the built-in ASAR and application readers for complete archive metadata and bounded static module clues; do not extract or execute the target.",
+          "steps": [
+            {
+              "id": "target-identify",
+              "description": "Freeze source/archive identity.",
+              "commands": [
+                "target_identify"
+              ],
+              "produces": [
+                "target-identity"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "asar-inventory",
+              "description": "Read a complete ASAR entry inventory and bounded static Webpack/Rspack/esbuild module clues without extraction or execution.",
+              "commands": [
+                "appinspect.InspectASARInventory <target>",
+                "appinspect.InspectApplicationSummary <target> --module-sample-limit 8"
+              ],
+              "produces": [
+                "bundle-inventory"
+              ],
+              "built_in": true
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Core source/network analysis",
+          "description": "Use existing appinspect AST/module and offline HAR readers for explicit module-graph and network-provenance gaps.",
+          "steps": [
+
+            {
+              "id": "javascript-ast",
+              "description": "Build a SHA-fenced, paginated source-linked module graph of file modules, virtual factories, imports/exports, entry candidates, async chunk relationships and conservative same-runtime chunk filename candidates.",
+              "commands": [
+                "appinspect.InspectApplicationGraphSummary <archive> --sample-limit 16",
+                "appinspect.InspectApplicationGraph <archive> --offset <offset> --limit 16"
+              ],
+              "produces": [
+                "module-graph"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "har-provenance",
+              "description": "Inspect a supplied HAR capture; inspection does not replay requests.",
+              "commands": [
+                "web_har_inspect <har>"
+              ],
+              "produces": [
+                "network-provenance"
+              ],
+              "built_in": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pe-static",
+      "route_id": "pe-static",
+      "description": "Fast inventory first; request-specific code semantics escalate to Ghidra/radare2 only when required.",
+      "requirements": [
+        {
+          "id": "target-identity",
+          "kind": "target-identity",
+          "description": "Exact target SHA-256, size, format and architecture are pinned.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": true
+        },
+        {
+          "id": "native-inventory",
+          "kind": "native-inventory",
+          "description": "Native headers, sections, imports/exports and bounded strings are inventoried.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": false,
+          "signals": [
+            "native",
+            "binary",
+            "executable",
+            "pe32",
+            "pe32+",
+            "pe header",
+            "pe sections",
+            "pe imports",
+            "pe exports",
+            "portable executable",
+            "elf",
+            "mach-o",
+            "headers",
+            "sections",
+            "imports",
+            "exports",
+            "strings",
+            "inventory",
+            "decompile",
+            "decompilation",
+            "xref",
+            "call graph",
+            "function analysis",
+            "packer",
+            "节区",
+            "节表",
+            "导入表",
+            "导出表",
+            "导入",
+            "导出",
+            "头部",
+            "字符串",
+            "二进制",
+            "反编译",
+            "交叉引用",
+            "调用图",
+            "函数分析",
+            "壳"
+          ]
+        },
+        {
+          "id": "go-build-info",
+          "kind": "go-build-info",
+          "description": "Go toolchain, main module, dependencies and build settings are read from build metadata.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "signals": [
+            "go binary",
+            "golang",
+            "go version -m",
+            "go build info",
+            "go module",
+            "go.mod",
+            "go 版本",
+            "go 构建信息",
+            "go 模块"
+          ]
+        },
+        {
+          "id": "packer-triage",
+          "kind": "packer-triage",
+          "description": "Packer/compiler signatures and entropy observations are recorded without treating heuristics as proof.",
+          "stage_id": "fast",
+          "minimum_confidence": "derived",
+          "signals": [
+            "packer",
+            "packed",
+            "加壳",
+            "壳特征"
+          ]
+        },
+        {
+          "id": "code-semantics",
+          "kind": "code-semantics",
+          "description": "The requested function, xref, call graph or data-flow claim has source-linked static evidence.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "signals": [
+            "decompile",
+            "decompilation",
+            "xref",
+            "cross-reference",
+            "call graph",
+            "data flow",
+            "function body",
+            "反编译",
+            "交叉引用",
+            "调用图",
+            "数据流",
+            "函数体"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "fast",
+          "title": "Fast Path",
+          "description": "Cheap, bounded, read-only identity and inventory probes. Stop when the requested evidence is complete.",
+          "steps": [
+            {
+              "id": "target-identify",
+              "description": "Freeze target file identity and detected format/architecture.",
+              "commands": [
+                "target_identify"
+              ],
+              "produces": [
+                "target-identity"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "radare2-inventory",
+              "description": "Read native headers and sections; inventory import/export counts and bounded symbol/string samples.",
+              "tools": [
+                "radare2"
+              ],
+              "commands": [
+                "radare2 -q -e bin.relocs.apply=true -c 'ij; iSj; iij; iEj; izj' <target>"
+              ],
+              "produces": [
+                "native-inventory"
+              ]
+            },
+            {
+              "id": "go-build-metadata",
+              "description": "Read Go build metadata without decompiling the executable.",
+              "tools": [
+                "go"
+              ],
+              "commands": [
+                "go version -m <target>"
+              ],
+              "produces": [
+                "go-build-info"
+              ],
+              "optional": true
+            },
+            {
+              "id": "die-signature",
+              "description": "Add bounded packer/compiler signature and entropy triage.",
+              "tools": [
+                "die"
+              ],
+              "commands": [
+                "diec --json <target>; diec --json --info --entropy <target>"
+              ],
+              "produces": [
+                "packer-triage"
+              ],
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Core analysis",
+          "description": "Use the existing Core reverse-engineering owners for requested semantics; do not start a backend until the named gap remains.",
+          "steps": [
+            {
+              "id": "ghidra-inventory",
+              "description": "Fallback inventory when radare2 is unavailable but Ghidra is identity-verified.",
+              "tools": [
+                "ghidra"
+              ],
+              "commands": [
+                "Ghidra import the frozen target; record format, sections, imports and exports."
+              ],
+              "produces": [
+                "native-inventory"
+              ]
+            },
+            {
+              "id": "go-metadata-core",
+              "description": "Built-in Go build-info parser fallback when the Go CLI is unavailable.",
+              "commands": [
+                "app go-read <target> --part records --limit 50; if coverage_complete=false, continue from next_offset bound to the exact target SHA-256 until coverage_complete=true"
+              ],
+              "produces": [
+                "go-build-info"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "ghidra-semantics",
+              "description": "Use the existing Ghidra owner for decompilation, xrefs and data-flow evidence.",
+              "tools": [
+                "ghidra"
+              ],
+              "commands": [
+                "Ghidra import/analyze the frozen target; collect selected function/xref evidence."
+              ],
+              "produces": [
+                "code-semantics"
+              ]
+            },
+            {
+              "id": "radare2-semantics",
+              "description": "Use the existing radare2 owner for selected functions, xrefs and bounded call-flow evidence.",
+              "tools": [
+                "radare2"
+              ],
+              "commands": [
+                "radare2 selected function/xref/call-flow inspection"
+              ],
+              "produces": [
+                "code-semantics"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-native",
+      "route_id": "linux-native",
+      "description": "Fast inventory first; request-specific code semantics escalate to Ghidra/radare2 only when required.",
+      "requirements": [
+        {
+          "id": "target-identity",
+          "kind": "target-identity",
+          "description": "Exact target SHA-256, size, format and architecture are pinned.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": true
+        },
+        {
+          "id": "native-inventory",
+          "kind": "native-inventory",
+          "description": "Native headers, sections, imports/exports and bounded strings are inventoried.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "default": false,
+          "signals": [
+            "native",
+            "binary",
+            "executable",
+            "pe32",
+            "pe32+",
+            "pe header",
+            "pe sections",
+            "pe imports",
+            "pe exports",
+            "portable executable",
+            "elf",
+            "mach-o",
+            "headers",
+            "sections",
+            "imports",
+            "exports",
+            "strings",
+            "inventory",
+            "decompile",
+            "decompilation",
+            "xref",
+            "call graph",
+            "function analysis",
+            "packer",
+            "节区",
+            "节表",
+            "导入表",
+            "导出表",
+            "导入",
+            "导出",
+            "头部",
+            "字符串",
+            "二进制",
+            "反编译",
+            "交叉引用",
+            "调用图",
+            "函数分析",
+            "壳"
+          ]
+        },
+        {
+          "id": "go-build-info",
+          "kind": "go-build-info",
+          "description": "Go toolchain, main module, dependencies and build settings are read from build metadata.",
+          "stage_id": "fast",
+          "minimum_confidence": "observed",
+          "signals": [
+            "go binary",
+            "golang",
+            "go version -m",
+            "go build info",
+            "go module",
+            "go.mod",
+            "go 版本",
+            "go 构建信息",
+            "go 模块"
+          ]
+        },
+        {
+          "id": "packer-triage",
+          "kind": "packer-triage",
+          "description": "Packer/compiler signatures and entropy observations are recorded without treating heuristics as proof.",
+          "stage_id": "fast",
+          "minimum_confidence": "derived",
+          "signals": [
+            "packer",
+            "packed",
+            "加壳",
+            "壳特征"
+          ]
+        },
+        {
+          "id": "code-semantics",
+          "kind": "code-semantics",
+          "description": "The requested function, xref, call graph or data-flow claim has source-linked static evidence.",
+          "stage_id": "core",
+          "minimum_confidence": "derived",
+          "signals": [
+            "decompile",
+            "decompilation",
+            "xref",
+            "cross-reference",
+            "call graph",
+            "data flow",
+            "function body",
+            "反编译",
+            "交叉引用",
+            "调用图",
+            "数据流",
+            "函数体"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "fast",
+          "title": "Fast Path",
+          "description": "Cheap, bounded, read-only identity and inventory probes. Stop when the requested evidence is complete.",
+          "steps": [
+            {
+              "id": "target-identify",
+              "description": "Freeze target file identity and detected format/architecture.",
+              "commands": [
+                "target_identify"
+              ],
+              "produces": [
+                "target-identity"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "radare2-inventory",
+              "description": "Read native headers and sections; inventory import/export counts and bounded symbol/string samples.",
+              "tools": [
+                "radare2"
+              ],
+              "commands": [
+                "radare2 -q -e bin.relocs.apply=true -c 'ij; iSj; iij; iEj; izj' <target>"
+              ],
+              "produces": [
+                "native-inventory"
+              ]
+            },
+            {
+              "id": "go-build-metadata",
+              "description": "Read Go build metadata without decompiling the executable.",
+              "tools": [
+                "go"
+              ],
+              "commands": [
+                "go version -m <target>"
+              ],
+              "produces": [
+                "go-build-info"
+              ],
+              "optional": true
+            },
+            {
+              "id": "die-signature",
+              "description": "Add bounded packer/compiler signature and entropy triage.",
+              "tools": [
+                "die"
+              ],
+              "commands": [
+                "diec --json <target>; diec --json --info --entropy <target>"
+              ],
+              "produces": [
+                "packer-triage"
+              ],
+              "optional": true
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "title": "Core analysis",
+          "description": "Use the existing Core reverse-engineering owners for requested semantics; do not start a backend until the named gap remains.",
+          "steps": [
+            {
+              "id": "ghidra-inventory",
+              "description": "Fallback inventory when radare2 is unavailable but Ghidra is identity-verified.",
+              "tools": [
+                "ghidra"
+              ],
+              "commands": [
+                "Ghidra import the frozen target; record format, sections, imports and exports."
+              ],
+              "produces": [
+                "native-inventory"
+              ]
+            },
+            {
+              "id": "go-metadata-core",
+              "description": "Built-in Go build-info parser fallback when the Go CLI is unavailable.",
+              "commands": [
+                "app go-read <target> --part records --limit 50; if coverage_complete=false, continue from next_offset bound to the exact target SHA-256 until coverage_complete=true"
+              ],
+              "produces": [
+                "go-build-info"
+              ],
+              "built_in": true
+            },
+            {
+              "id": "ghidra-semantics",
+              "description": "Use the existing Ghidra owner for decompilation, xrefs and data-flow evidence.",
+              "tools": [
+                "ghidra"
+              ],
+              "commands": [
+                "Ghidra import/analyze the frozen target; collect selected function/xref evidence."
+              ],
+              "produces": [
+                "code-semantics"
+              ]
+            },
+            {
+              "id": "radare2-semantics",
+              "description": "Use the existing radare2 owner for selected functions, xrefs and bounded call-flow evidence.",
+              "tools": [
+                "radare2"
+              ],
+              "commands": [
+                "radare2 selected function/xref/call-flow inspection"
+              ],
+              "produces": [
+                "code-semantics"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "generated_utc": "2026-12-01T14:32:19.9069305Z",
+  "sample": "ReverseResearch-MCP.exe",
+  "target_sha256": "9FF60C753E242098E7E3CADF19D76813EEAE2ECA60DD1C2F555A937192B2B0C6",
+  "target_bytes": 42316800,
+  "go_version": "go version go1.27.4 windows/amd64",
+  "go_sha256": "8328d44e29aafb5779e4424c639fa18cbd0a437cf71faa0b0f1ccc7b2c6fb98c",
+  "core_cli_sha256": "E4D19AEDA633FD6DCA3A2AAD249ACC91FCB693189E8BACB1938A05F06FB02494",
+  "core_cli_version": "{   \"go_version\": \"go1.27.4\",   \"goarch\": \"amd64\",   \"goos\": \"windows\",   \"version\": \"0.9.3\" }",
+  "cache_policy": "one warmup per arm; three measured runs; no cache clearing; alternating randomized order",
+  "output_budget_bytes": 8192,
+  "runs": [
+    {
+      "arm": "fast",
+      "repetition": 1,
+      "elapsed_ms": 225,
+      "output_bytes": 4621,
+      "output_sha256": "6758628F8233FE40AA39569BACDEA869E56EBCFE7B46A428CFC0EE6BF426DD8B",
+      "log_name": "fast-r1.log"
+    },
+    {
+      "arm": "core",
+      "repetition": 1,
+      "elapsed_ms": 717,
+      "output_bytes": 69452,
+      "output_sha256": "ECF0BD332D5CC1A63C0BFF7E2ECF0CE3565B7334C6BED314101274E0F0CA7680",
+      "log_name": "core-r1.log"
+    },
+    {
+      "arm": "core",
+      "repetition": 2,
+      "elapsed_ms": 745,
+      "output_bytes": 69452,
+      "output_sha256": "ECF0BD332D5CC1A63C0BFF7E2ECF0CE3565B7334C6BED314101274E0F0CA7680",
+      "log_name": "core-r2.log"
+    },
+    {
+      "arm": "fast",
+      "repetition": 2,
+      "elapsed_ms": 228,
+      "output_bytes": 4621,
+      "output_sha256": "6758628F8233FE40AA39569BACDEA869E56EBCFE7B46A428CFC0EE6BF426DD8B",
+      "log_name": "fast-r2.log"
+    },
+    {
+      "arm": "fast",
+      "repetition": 3,
+      "elapsed_ms": 214,
+      "output_bytes": 4621,
+      "output_sha256": "6758628F8233FE40AA39569BACDEA869E56EBCFE7B46A428CFC0EE6BF426DD8B",
+      "log_name": "fast-r3.log"
+    },
+    {
+      "arm": "core",
+      "repetition": 3,
+      "elapsed_ms": 1267,
+      "output_bytes": 69452,
+      "output_sha256": "ECF0BD332D5CC1A63C0BFF7E2ECF0CE3565B7334C6BED314101274E0F0CA7680",
+      "log_name": "core-r3.log"
+    }
+  ],
+  "summary": [
+    {
+      "arm": "fast",
+      "repetitions": 3,
+      "median_wall_ms": 225,
+      "min_wall_ms": 214,
+      "max_wall_ms": 228,
+      "median_output_bytes": 4621,
+      "retained_bytes": 4621,
+      "truncated_runs": 0
+    },
+    {
+      "arm": "core",
+      "repetitions": 3,
+      "median_wall_ms": 745,
+      "min_wall_ms": 717,
+      "max_wall_ms": 1267,
+      "median_output_bytes": 69452,
+      "retained_bytes": 8192,
+      "truncated_runs": 3
+    }
+  ],
+  "answer_key": {
+    "fast_path": {
+      "dependency_records": 48,
+      "module_version_records": 1,
+      "main_module_records": 1,
+      "source_byte_ranges": false,
+      "build_info_framing": false,
+      "raw_record_sha256": false,
+      "build_setting_records": 7
+    },
+    "core_cli": {
+      "total_records": 61,
+      "raw_record_sha256": true,
+      "source_byte_ranges": true,
+      "grammar_complete": true,
+      "module_framing_recognized": true,
+      "records_returned": 43,
+      "coverage_complete": false,
+      "next_offset": 43
+    }
+  },
+  "raw_logs": "local ignored .tmp/evidenceplan-real-go-20261201/measured/",
+  "task_prepare": {
+    "route": "pe-static",
+    "mode": "fast_first",
+    "next_stage": "fast",
+    "next_step_ids": [
+      "go-build-metadata"
+    ],
+    "selected_requirements": [
+      "target-identity",
+      "go-build-info"
+    ],
+    "native_inventory_selected": false
+  },
+  "comparison": {
+    "fast_to_core_first_page_speedup": 3.31,
+    "fast_to_core_first_page_output_ratio": 15.03,
+    "core_first_page_is_partial": true
+  },
+  "limitations": [
+    "One project-owned 42 MB executable; three measured repetitions support directional comparison only.",
+    "Core numbers are for the first 43 of 61 records only; coverage_complete=false and next_offset=43. Full Core timing/output is not measured.",
+    "No target execution, dynamic analysis, debugger, browser or network request.",
+    "Local CLI wall time and output bytes do not measure model tokens, agent turns or MCP transport."
+  ]
+}

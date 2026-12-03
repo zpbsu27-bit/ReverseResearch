@@ -1,0 +1,173 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	passPackage = "reverseresearch/internal/runnerfixture-pass"
+	chattyPackage = "reverseresearch/internal/runnerfixture-chatty"
+	exitPackage = "reverseresearch/internal/runnerfixture-exit"
+	skipPackage = "reverseresearch/internal/runnerfixture-skip"
+)
+
+func trace(value string) {
+	path := os.Getenv("FAKE_GO_TRACE")
+	if path == "" {
+		return
+	}
+	file, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0600)
+	if err != nil {
+		return
+	}
+	_, _ = fmt.Fprintln(file, value)
+	_ = file.Close()
+}
+
+func hasArg(args []string, expected string) bool {
+	for _, arg := range args {
+		if arg == expected {
+			return true
+		}
+	}
+	return false
+}
+
+func emit(action, pkg, test string, elapsed float64) {
+	event := map[string]any{
+		"Action": action,
+		"Package": pkg,
+	}
+	if test != "" {
+		event["Test"] = test
+	}
+	if elapsed >= 0 {
+		event["Elapsed"] = elapsed
+	}
+	if action == "output" {
+		event["Output"] = "tick"
+	}
+	encoded, _ := json.Marshal(event)
+	fmt.Println(string(encoded))
+}
+
+func pass(pkg string) {
+	emit("run", pkg, "TestFake", 0.01)
+	emit("pass", pkg, "TestFake", 0.01)
+	emit("pass", pkg, "", 0.01)
+}
+
+func main() {
+	args := os.Args[1:]
+	if len(args) == 0 {
+		os.Exit(2)
+	}
+
+	switch args[0] {
+	case "version":
+		fmt.Println("go version fakego1.0 windows/amd64")
+	case "list":
+		fmt.Println(passPackage)
+		fmt.Println(chattyPackage)
+		fmt.Println(exitPackage)
+		fmt.Println(skipPackage)
+	case "test":
+		if len(args) < 2 {
+			fmt.Fprintln(os.Stderr, "missing package")
+			os.Exit(2)
+		}
+		pkg := args[len(args)-1]
+		trace("test:" + pkg)
+		timeout := ""
+		for _, arg := range args {
+			if strings.HasPrefix(arg, "-timeout=") {
+				timeout = strings.TrimPrefix(arg, "-timeout=")
+			}
+		}
+		trace("timeout:" + pkg + ":" + timeout)
+		if hasArg(args, "-p") && hasArg(args, "1") && hasArg(args, "-count=1") && hasArg(args, "-json") {
+			trace("flags:serial-json:" + pkg)
+		} else {
+			trace("flags:bad:" + pkg)
+		}
+
+		switch pkg {
+		case passPackage:
+			pass(pkg)
+		case chattyPackage:
+			if os.Getenv("FAKE_GO_CHATTER") == "1" {
+				executable, err := os.Executable()
+				if err != nil {
+					fmt.Fprintln(os.Stderr, err)
+					os.Exit(3)
+				}
+				child := exec.Command(executable, "child")
+				child.Stdout = io.Discard
+				child.Stderr = io.Discard
+				if err := child.Start(); err != nil {
+					fmt.Fprintln(os.Stderr, err)
+					os.Exit(3)
+				}
+				if pidPath := os.Getenv("FAKE_GO_CHILD_PID"); pidPath != "" {
+					_ = os.WriteFile(pidPath, []byte(strconv.Itoa(child.Process.Pid)), 0600)
+				}
+				for {
+					emit("output", pkg, "", -1)
+					time.Sleep(25 * time.Millisecond)
+				}
+			}
+			pass(pkg)
+		case exitPackage:
+			pass(pkg)
+			if os.Getenv("FAKE_GO_FAIL_EXIT") == "1" {
+				os.Exit(7)
+			}
+		case skipPackage:
+			emit("skip", pkg, "", 0)
+		default:
+			fmt.Fprintln(os.Stderr, "unexpected package:", pkg)
+			os.Exit(2)
+		}
+	case "vet":
+		trace("vet")
+		if hasArg(args, "-p") && hasArg(args, "1") {
+			trace("vet:p1")
+		} else {
+			trace("vet:bad")
+		}
+		if os.Getenv("FAKE_GO_VET_HANG") == "1" {
+			executable, err := os.Executable()
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(3)
+			}
+			child := exec.Command(executable, "child")
+			child.Stdout = io.Discard
+			child.Stderr = io.Discard
+			if err := child.Start(); err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(3)
+			}
+			if pidPath := os.Getenv("FAKE_GO_CHILD_PID"); pidPath != "" {
+				_ = os.WriteFile(pidPath, []byte(strconv.Itoa(child.Process.Pid)), 0600)
+			}
+			for {
+				time.Sleep(25 * time.Millisecond)
+			}
+		}
+	case "child":
+		for {
+			time.Sleep(time.Hour)
+		}
+	default:
+		fmt.Fprintln(os.Stderr, "unexpected fake go command:", args[0])
+		os.Exit(2)
+	}
+}

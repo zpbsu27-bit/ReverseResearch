@@ -1,0 +1,35 @@
+{
+    "schema":  "rr-bundler-producer.v1",
+    "targetExecuted":  false,
+    "webpackVersion":  "5.102.1",
+    "esbuildVersion":  "0.25.10",
+    "webpackModuleIds":  {
+                             "main.cjs":  "0",
+                             "a.cjs":  "1",
+                             "dep.cjs":  "2"
+                         },
+    "inputs":  {
+                   "main.cjs":  {
+                                    "source":  "module.exports = require(\"./a.cjs\");\n",
+                                    "sha256":  "8cd8fee1c214f016ce80c87dc5dd2ca1b53010f74bf9057406f73eb14c25249c"
+                                },
+                   "a.cjs":  {
+                                 "source":  "exports.answer = require(\"./dep.cjs\").value;\n",
+                                 "sha256":  "0ff35d476b917d990508ab437361ad2c1afbf73b15f66044dcae0ae0b009a265"
+                             },
+                   "dep.cjs":  {
+                                   "source":  "exports.value = 42;\n",
+                                   "sha256":  "8a8b00380ddfe8056a9cb48c2862a6408f1de78eedc8bac7a5c20b2c01ae4bef"
+                               }
+               },
+    "outputs":  {
+                    "webpack.cjs":  {
+                                        "bytes":  1806,
+                                        "sha256":  "ea92ceeb472f3e0ca9226620b5cf1217c47da1a1d873ff5d18b4fef94466931a"
+                                    },
+                    "esbuild.cjs":  {
+                                        "bytes":  486,
+                                        "sha256":  "b89870c810c1ab1ef05e94c3cd2987efe8580f47bcf90ee5cb883edd47b54977"
+                                    }
+                }
+}

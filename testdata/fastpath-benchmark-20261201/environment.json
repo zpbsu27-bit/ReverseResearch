@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2026-12-01T13:08:59.1246893Z",
+  "host_os": "Microsoft Windows NT 10.0.28000.0",
+  "powershell": "7.6.10",
+  "cache_policy": "warmup once per task/arm; three randomized measured repetitions; no cache clearing",
+  "output_budget_bytes": 8192,
+  "versions": {
+    "go": "go version go1.27.4 windows/amd64",
+    "node": "v26.13.1",
+    "ripgrep": "ripgrep 15.2.0 (rev e89fff89ac)",
+    "radare2": "radare2 6.2.2 +1 abi:142 @ windows-x86_64",
+    "powershell": "7.6.10",
+    "rr_cli_sha256": "8516DB678C6358594BB51AA98043710C122A7602B3539382A02467C47EF31D80"
+  },
+  "tool_identities": [
+    {
+      "name": "go",
+      "health_status": "identity-verified",
+      "sha256": "8328d44e29aafb5779e4424c639fa18cbd0a437cf71faa0b0f1ccc7b2c6fb98c"
+    },
+    {
+      "name": "node",
+      "health_status": "identity-verified",
+      "sha256": "f5109dc868ec38703ad8f305e0aceece717cb60d4889873f434017af4e96cccb"
+    },
+    {
+      "name": "ripgrep",
+      "health_status": "identity-verified",
+      "sha256": "14231169855ec5205cf5a1b6f1db358ff4aed4247c86b69ce8aae647c77f6680"
+    },
+    {
+      "name": "radare2",
+      "health_status": "identity-verified",
+      "sha256": "5a0da4e1e0fd559d393b4a93113a8c1b2b4208c2e6c8db42e747d433563547f4"
+    },
+    {
+      "name": "powershell",
+      "health_status": "identity-verified",
+      "sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5"
+    },
+    {
+      "name": "die",
+      "health_status": "identity-verified",
+      "sha256": "dda171a904f6dc3a2c414e99e9d718c8d7500bc26c3dcdc1a72ec0e7d718cfe7"
+    }
+  ],
+  "targets": [
+    {
+      "task": "go",
+      "bytes": 1850368,
+      "sha256": "340FDCC6366817D8C3031FB1717C9818A4541043918DB279D20AA9C2CF4CFFA5"
+    },
+    {
+      "task": "asar",
+      "bytes": 343,
+      "sha256": "0C9B3CEA6B5E78DA866FC65480FF6A8B4B21CD4BDF4BF2D43376C362575A3304"
+    },
+    {
+      "task": "android",
+      "bytes": 1244,
+      "sha256": "74F1C85851F09E64989B15DD25B9724563961F2D26D0F00BB2996FBF95401269"
+    },
+    {
+      "task": "native",
+      "bytes": 2560,
+      "sha256": "B5F4CFFDC8864C57A400831C6555880515F24BC9AA38AC08538683DEAD45F840"
+    }
+  ]
+}
