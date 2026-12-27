@@ -11,7 +11,6 @@ listed below.
 | tdewolff/parse v2 patches | `patches/javascript-parser` | MIT (`LICENSE.md`) |
 | JADX-derived patches | `patches/jadx` | MIT (`LICENSE`) |
 | re-mcp / Ghidra integration patches | `patches/ghidra` | MIT OR Apache-2.0 (SPDX headers) |
-| DDrawCompat reference source | `reference-sources/DDrawCompat` | ISC (`LICENSE.txt`) |
 | miniz | `tools/vendor-snapshots/miniz-3.1.2` | MIT (`LICENSE`) |
 | zlib 1.2.8 CRC32 snapshot | `tools/vendor-snapshots/zlib-1.2.8-crc32` | zlib (`LICENSE`) |
 | EVMole WASM | `internal/evmengine` | MIT (`LICENSE.evmole`, `NOTICE.md`) |
